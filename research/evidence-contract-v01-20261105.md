@@ -23,7 +23,7 @@
 
 ## 不得声称
 
-- JSON Schema 校验通过 ≠ 史料为真、source ID 确实存在、支持关系有效、来源独立。
+- JSON Schema 校验通过 ≠ 史料为真。脚本可检查 source ID 引用和 provenance family 标签；标签不同不代表已经证明来源独立。
 - `evidence_grade=A` + `verification=locator-only` ≠ A 级内容已经核验。
 - `capture_datetime` ≠ `page_date` ≠ `event_date`。
 - `statuscode=200` ≠ 原始页面完整，也不证明 JS、图片、插件可执行。
@@ -32,8 +32,17 @@
 
 ## 可复原程度与下一步
 
-本轮可复原的是**证据记录结构**，不是历史站点。下一步先用三个真实、经授权的 archive capture 做双 Agent 字段一致性测试，再增加 cross-reference 校验（claim.supports 必须命中 source_id、source_id 唯一、同 family 去重），并把 `datasets/sites.csv` 的字段合同独立定稿。M0 不因有 schema 就全部完成，M1/M3 均保持未完成。
+本轮可复原的是**证据记录结构**，不是历史站点。目录中的三个合成样例仅测试格式及回归。下一阶段仍须用三个真实、经授权的 archive capture 做双 Agent 字段一致性测试。M0 不因有 schema 就全部完成，M1/M3 均保持未完成。
 
 ## 隐私与版权
 
 fixture 使用虚构对象与保留域名 `example.org`，不含普通用户隐私、历史 HTML、图片或专有二进制。真实案例只存元数据、少量必要引文和合法可再分发的资源；对已删除个人内容不批量恢复公开。
+
+## 机械校验与站点索引
+
+安装 `jsonschema[format]>=4.18` 后运行 `python scripts/validate_evidence.py`。默认检查合成样例、内置回归以及当前只有表头的 `datasets/sites.csv`。要检查有数据的索引，使用 `--sites path/to/index.csv`，按需重复传入 `--ledger path/to/evidence.json`。合成样例只用于测试，不进入真实索引。
+
+- 两项审查均须显式标注状态；允许明确记录尚未审查。
+- 已验证断言至少需要一条直接且非 D 级来源；只有定位线索时不能标成已验证。此规则只防止错误升级，不证明具体断言由证据支持。
+- CSV 的 `site_id` 对应账本 `subject.id`；索引 `public-page` 可对应 `page` 或 `homepage`。CSV 和账本的隐私及复原判断不是同一字段，不应机械地提升审查结果。
+- 每个证据 ID 必须定位到同一研究对象的账本记录；第二条引用必须异源，家族计数取该对象账本中不同 family 标签去重后的总数，而非 URL 或引用数量。直接已验证快照状态须有相应引用。家族是否真正独立仍须人工核查。

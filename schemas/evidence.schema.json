@@ -9,7 +9,9 @@
     "subject",
     "evidence",
     "claims",
-    "reconstruction"
+    "reconstruction",
+    "privacy_review",
+    "copyright_review"
   ],
   "properties": {
     "subject": {
@@ -152,7 +154,10 @@
         "notes": {
           "type": "string"
         }
-      }
+      },
+      "required": [
+        "status"
+      ]
     },
     "copyright_review": {
       "type": "object",
@@ -169,7 +174,10 @@
         "notes": {
           "type": "string"
         }
-      }
+      },
+      "required": [
+        "status"
+      ]
     }
   },
   "$defs": {
